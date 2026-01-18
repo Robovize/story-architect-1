@@ -12,80 +12,152 @@ const initialStoryState = {
   
   // ======= PHASE 1: STRUCTURAL ASSEMBLY =======
   
-  // A) SETTINGS / WORLD (Expanded)
-  settings: [],
-  worldRules: [],
-  worldAesthetics: [],
+  // A) SETTINGS / WORLD (Expanded) - WITH DEFAULTS
+  settings: [
+    { id: 1, name: 'Dark Forest', type: 'location', tags: ['dangerous', 'ancient'] },
+    { id: 2, name: 'Crystal Kingdom', type: 'realm', tags: ['sacred', 'decaying'] },
+    { id: 3, name: 'Forgotten Village', type: 'location', tags: ['hidden', 'cursed'] },
+  ],
+  worldRules: ['magic-cost', 'binding-deals', 'equivalent-exchange'],
+  worldAesthetics: ['gothic', 'eerie', 'ancient'],
   eraLevel: 'timeless',
   
-  // B) CHARACTERS (Major upgrade - Character Cards)
-  humanCharacters: [],
+  // B) CHARACTERS (Major upgrade - Character Cards) - WITH DEFAULTS
+  humanCharacters: [
+    {
+      id: 1,
+      name: 'Prince Aldric',
+      roleCategory: 'noble',
+      role: 'Prince',
+      socialPower: 'high',
+      desire: 'Prove their worth',
+      fear: 'Being exposed as weak',
+      lie: 'Strength means never asking for help',
+      secret: 'He accidentally caused the curse while trying to impress his father.',
+      relationships: [],
+    },
+    {
+      id: 2,
+      name: 'Elara',
+      roleCategory: 'common',
+      role: 'Orphan',
+      socialPower: 'low',
+      desire: 'Find true love',
+      fear: 'Abandonment',
+      lie: 'I am unworthy of love',
+      secret: 'She is the lost daughter of the old queen, hidden at birth.',
+      relationships: [],
+    },
+  ],
   
-  // C) SUPERNATURAL BEINGS (Expanded with rules/prices)
-  supernaturalBeings: [],
+  // C) SUPERNATURAL BEINGS (Expanded with rules/prices) - WITH DEFAULTS
+  supernaturalBeings: [
+    {
+      id: 1,
+      type: 'nymph',
+      quantity: 1,
+      alignment: 'neutral',
+      rule: 'cannot-lie',
+      price: 'memory',
+      weakness: 'iron',
+      gift: 'prophecy',
+    },
+    {
+      id: 2,
+      type: 'ghost',
+      quantity: 3,
+      alignment: 'helper',
+      rule: 'bound-by-word',
+      price: 'true-name',
+      weakness: 'sunlight',
+      gift: 'passage',
+    },
+  ],
   
-  // D) OTHER BEINGS / NONHUMAN ASSETS
-  otherBeings: [],
+  // D) OTHER BEINGS / NONHUMAN ASSETS - WITH DEFAULTS
+  otherBeings: [
+    {
+      id: 1,
+      name: 'Silver the Fox',
+      type: 'talking-animal',
+      function: 'helper',
+      bindingRule: 'Can only speak truth once per day; all other words are riddles.',
+      consequence: 'If forced to speak more than one truth, loses voice for a year.',
+    },
+    {
+      id: 2,
+      name: 'The Mirror of Echoes',
+      type: 'magic-object',
+      function: 'judge',
+      bindingRule: 'Only answers questions asked three times.',
+      consequence: 'Shows the asker their worst fear if they demand clarity.',
+    },
+  ],
   
-  // E) CONFLICT ENGINE (NEW)
+  // E) CONFLICT ENGINE (NEW) - WITH DEFAULTS
   conflict: {
-    type: '',
-    stakes: [],
-    timePressure: '',
+    type: 'curse',
+    stakes: ['life-death', 'kingdom', 'love-loss'],
+    timePressure: 'three-nights',
   },
   
-  // F) THEME BUILDER (NEW)
+  // F) THEME BUILDER (NEW) - WITH DEFAULTS
   theme: {
-    seed: '',
-    statement: '',
+    seed: 'truth-price',
+    statement: 'Truth demands a price',
     customStatement: '',
   },
   
-  // G) CURSE (Upgraded - Structured)
+  // G) CURSE (Upgraded - Structured) - WITH DEFAULTS
   curse: {
-    target: '',
-    form: '',
-    trigger: '',
-    escalation: '',
-    description: '',
+    target: 'land',
+    form: 'forgetting',
+    trigger: 'broken-vow',
+    escalation: 'spreads',
+    description: 'The kingdom is forgetting itself—first names, then faces, then love.',
   },
   
-  // H) VICTORY MECHANISM (Upgraded from Rescue)
+  // H) VICTORY MECHANISM (Upgraded from Rescue) - WITH DEFAULTS
   victory: {
-    pathType: '',
-    requiredCosts: [],
-    description: '',
+    pathType: 'confession',
+    requiredCosts: ['public-shame', 'power-loss'],
+    description: 'The one who caused the curse must confess publicly, losing their claim to the throne.',
   },
   
-  // I) INCITING AGENT
-  incitingAgent: { type: '', customName: '' },
+  // I) INCITING AGENT - WITH DEFAULTS
+  incitingAgent: { type: 'Prince', customName: '' },
   
-  // J) EVIL FORCE
+  // J) EVIL FORCE - WITH DEFAULTS
   evilForce: { 
-    archetype: '', 
+    archetype: 'Witch', 
     customName: '', 
-    isMisunderstood: false,
-    goal: '',
-    weakness: '',
+    isMisunderstood: true,
+    goal: 'To reclaim what was stolen from her family generations ago.',
+    weakness: 'She cannot harm anyone who shows her genuine kindness.',
   },
   
-  // K) DEFEATER
-  defeater: { type: '', customName: '' },
+  // K) DEFEATER - WITH DEFAULTS
+  defeater: { type: 'Village Girl', customName: '' },
   
-  // L) WEDDING/UNION
-  wedding: { enabled: false, partnerA: '', partnerB: '', relationshipType: '' },
+  // L) WEDDING/UNION - WITH DEFAULTS
+  wedding: { enabled: true, partnerA: 'Prince Aldric', partnerB: 'Elara', relationshipType: 'romantic' },
   
-  // M) RESOLUTION
-  resolution: { description: '', powerGained: '', powerLost: '', worldState: '' },
+  // M) RESOLUTION - WITH DEFAULTS
+  resolution: { 
+    description: 'The curse lifts when Aldric confesses his role publicly. The kingdom remembers, but not all forgive.', 
+    powerGained: 'Elara is revealed as the true heir; she chooses to share rule with Aldric.', 
+    powerLost: 'Aldric loses his automatic claim to the throne and must earn trust anew.', 
+    worldState: 'The kingdom is changed—more honest, but also more fragile. The witch departs in peace, her grievance acknowledged.' 
+  },
   
-  // N) STYLE CONTROL SLIDERS (NEW)
+  // N) STYLE CONTROL SLIDERS (NEW) - WITH DEFAULTS
   styleControls: {
-    darkness: 50,
-    complexity: 50,
-    magicIntensity: 50,
-    romanceFocus: 25,
-    violenceLevel: 25,
-    comedy: 25,
+    darkness: 65,
+    complexity: 70,
+    magicIntensity: 60,
+    romanceFocus: 55,
+    violenceLevel: 30,
+    comedy: 20,
   },
   
   // ======= PHASE 2-4: GENERATION & OUTPUT =======
