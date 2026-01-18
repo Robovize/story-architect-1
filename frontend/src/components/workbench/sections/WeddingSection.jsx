@@ -11,6 +11,7 @@ const RELATIONSHIP_TYPES = [
   { value: 'political', label: 'Political', description: 'Alliance, treaty, or arrangement' },
   { value: 'symbolic', label: 'Symbolic', description: 'Union of forces, ideas, or factions' },
   { value: 'rejected', label: 'Rejected (Anti-ending)', description: 'The expected union is refused' },
+  { value: 'tragic', label: 'Tragic', description: 'Union achieved but at terrible cost' },
 ];
 
 export default function WeddingSection() {
@@ -18,17 +19,14 @@ export default function WeddingSection() {
 
   return (
     <div className="space-y-6">
-      <div className="space-y-2">
-        <p className="text-muted-foreground">
-          The wedding or union is optional but structurally significant. It can be 
-          reward, trap, or ironic ending.
-        </p>
-      </div>
+      <p className="text-muted-foreground">
+        The wedding or union is optional but structurally significant. It can be reward, trap, or ironic ending.
+      </p>
 
       {/* Enable Toggle */}
       <div className="flex items-center justify-between p-4 rounded-lg bg-muted/30 border border-border/50">
         <div>
-          <Label className="text-sm font-medium">Include a wedding/union in your story?</Label>
+          <Label className="text-sm font-medium">Include a wedding/union?</Label>
           <p className="text-xs text-muted-foreground">
             Traditional fairy tales often end in marriage. You can subvert or embrace this.
           </p>
@@ -43,7 +41,7 @@ export default function WeddingSection() {
         <>
           <div className="p-4 rounded-lg bg-category-resolution/10 border border-category-resolution/20">
             <div className="flex items-center gap-2 text-category-resolution mb-2">
-              {state.wedding.relationshipType === 'rejected' ? (
+              {state.wedding.relationshipType === 'rejected' || state.wedding.relationshipType === 'tragic' ? (
                 <HeartCrack className="w-4 h-4" />
               ) : (
                 <Heart className="w-4 h-4" />
@@ -56,7 +54,7 @@ export default function WeddingSection() {
           </div>
 
           {/* Partners */}
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 grid-cols-2">
             <div className="space-y-2">
               <Label className="text-xs text-muted-foreground">Partner A</Label>
               <Input
@@ -68,7 +66,7 @@ export default function WeddingSection() {
             <div className="space-y-2">
               <Label className="text-xs text-muted-foreground">Partner B</Label>
               <Input
-                placeholder="e.g., The rescued princess, The baker's son..."
+                placeholder="e.g., The rescued princess..."
                 value={state.wedding.partnerB}
                 onChange={(e) => updateWedding({ partnerB: e.target.value })}
               />

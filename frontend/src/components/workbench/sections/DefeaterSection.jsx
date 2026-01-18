@@ -12,6 +12,8 @@ const DEFEATER_OPTIONS = [
   { value: 'Village Boy', description: 'Common origin, uncommon courage' },
   { value: 'The Cursed One', description: 'Victim becomes victor' },
   { value: 'The Villain', description: 'Redemption or self-destruction' },
+  { value: 'Collective', description: 'No single hero—community action' },
+  { value: 'Sacrifice', description: 'Victory requires someone\'s death' },
   { value: 'Other', description: 'Someone unexpected' },
 ];
 
@@ -20,24 +22,16 @@ export default function DefeaterSection() {
 
   return (
     <div className="space-y-6">
-      <div className="space-y-2">
-        <p className="text-muted-foreground">
-          Who resolves the conflict? This choice affects empowerment, genre subversion, 
-          and audience expectation.
-        </p>
-      </div>
-
       <div className="p-4 rounded-lg bg-category-hero/10 border border-category-hero/20">
         <div className="flex items-center gap-2 text-category-hero mb-2">
           <Sword className="w-4 h-4" />
           <span className="text-sm font-medium">The Defeater of Evil</span>
         </div>
-        <p className="text-xs text-muted-foreground">
-          Consider: who has the most to lose? Who has grown enough to face this? Who would surprise us?
+        <p className="text-sm text-muted-foreground">
+          Who resolves the conflict? This affects empowerment, genre subversion, and audience expectation.
         </p>
       </div>
 
-      {/* Defeater Selection */}
       <RadioGroup
         value={state.defeater.type}
         onValueChange={(value) => updateDefeater({ type: value, customName: value === 'Other' ? state.defeater.customName : '' })}
@@ -58,7 +52,7 @@ export default function DefeaterSection() {
         <div className="space-y-2 ml-7">
           <Label className="text-xs text-muted-foreground">Specify who defeats evil</Label>
           <Input
-            placeholder="e.g., The youngest brother, The talking fox, The ghost of the mother..."
+            placeholder="e.g., The youngest brother, The talking fox..."
             value={state.defeater.customName}
             onChange={(e) => updateDefeater({ customName: e.target.value })}
           />

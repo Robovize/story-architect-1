@@ -11,6 +11,9 @@ const AGENT_OPTIONS = [
   { value: 'Prince', description: 'Heir to power, actions shaped by expectation' },
   { value: 'Princess', description: 'Often used as political currency, agency contested' },
   { value: 'Advisor', description: 'Whispers that move thrones, responsibility hidden' },
+  { value: 'Protagonist', description: 'The hero themselves set events in motion' },
+  { value: 'Antagonist', description: 'The villain initiates the conflict directly' },
+  { value: 'Fate', description: 'No individual is responsible—cosmic inevitability' },
   { value: 'Other', description: 'Someone outside the typical power structure' },
 ];
 
@@ -19,27 +22,20 @@ export default function IncitingAgentSection() {
 
   return (
     <div className="space-y-6">
-      <div className="space-y-2">
-        <p className="text-muted-foreground">
-          Who sets events in motion? This choice determines moral responsibility, 
-          power imbalance, and where narrative blame falls.
-        </p>
-      </div>
-
       <div className="p-4 rounded-lg bg-primary/5 border border-primary/20">
         <div className="flex items-center gap-2 text-primary mb-2">
           <Zap className="w-4 h-4" />
           <span className="text-sm font-medium">The Inventor</span>
         </div>
-        <p className="text-xs text-muted-foreground">
-          The person whose action—deliberate or accidental—creates the central disruption.
+        <p className="text-sm text-muted-foreground">
+          Who sets events in motion? This determines moral responsibility, power imbalance, and narrative blame.
         </p>
       </div>
 
       <RadioGroup
         value={state.incitingAgent.type}
         onValueChange={(value) => updateIncitingAgent({ type: value, customName: value === 'Other' ? state.incitingAgent.customName : '' })}
-        className="space-y-3"
+        className="space-y-2"
       >
         {AGENT_OPTIONS.map((option) => (
           <div key={option.value} className="flex items-start space-x-3">
